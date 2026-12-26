@@ -66,8 +66,8 @@ CREATE INDEX IF NOT EXISTS idx_order_items_order_id ON order_items(order_id);
 
 -- Default Booth Settings (all live-editable in /booth)
 INSERT OR IGNORE INTO booth_settings (key, value, updated_at) VALUES
-  ('venue_en', 'New Year Celebration Pop-Up Booth (Update Venue in /booth)', '2026-12-26T12:00:00Z'),
-  ('venue_bm', 'Gerai Pop-Up Sambutan Tahun Baru (Kemaskini Lokasi di /booth)', '2026-12-26T12:00:00Z'),
+  ('venue_en', 'The Atmosphere, Seri Kembangan', '2026-12-26T12:00:00Z'),
+  ('venue_bm', 'The Atmosphere, Seri Kembangan', '2026-12-26T12:00:00Z'),
   ('event_date_iso', '2026-12-31T16:00:00+08:00', '2026-12-26T12:00:00Z'),
   ('booth_hours', '4:00 PM – 11:00 PM MYT', '2026-12-26T12:00:00Z'),
   ('pickup_slots', '["4:30 PM – 6:00 PM","6:00 PM – 8:00 PM","8:00 PM – 10:00 PM","Walk-in / Anytime"]', '2026-12-26T12:00:00Z'),
@@ -77,8 +77,8 @@ INSERT OR IGNORE INTO booth_settings (key, value, updated_at) VALUES
   ('show_public_revenue', 'false', '2026-12-26T12:00:00Z'),
   ('duitnow_qr_url', '', '2026-12-26T12:00:00Z'),
   ('booth_pin', '2026', '2026-12-26T12:00:00Z'),
-  ('announcement_en', 'Pre-orders are now open for our 1st New Year Pop-Up Booth on 31 Dec 2026!', '2026-12-26T12:00:00Z'),
-  ('announcement_bm', 'Pra-tempahan dibuka untuk Gerai Pop-Up Tahun Baru pertama kami pada 31 Dis 2026!', '2026-12-26T12:00:00Z');
+  ('announcement_en', 'Official Launching of Tiny Foody · 31 Dec 2026 at The Atmosphere, Seri Kembangan — Pre-Orders Open!', '2026-12-26T12:00:00Z'),
+  ('announcement_bm', 'Pelancaran Rasmi Perniagaan Tiny Foody · 31 Dis 2026 di The Atmosphere, Seri Kembangan — Pra-Tempahan Dibuka!', '2026-12-26T12:00:00Z');
 
 -- Seeded Menu (Pocket-friendly RM2 - RM35, honest hand-finished drizzle & sprinkle copy)
 INSERT OR IGNORE INTO products (id, slug, category, name_en, name_bm, desc_en, desc_bm, price_sen, stock, image_url, badge_en, badge_bm, is_featured, is_active, sort_order, updated_at) VALUES

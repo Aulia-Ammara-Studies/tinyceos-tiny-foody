@@ -11,8 +11,8 @@ import { Footer } from './components/Footer'
 import { BoothDashboard } from './pages/BoothDashboard'
 
 const DEFAULT_SETTINGS = {
-  venue_en: 'New Year Celebration Pop-Up Booth',
-  venue_bm: 'Gerai Pop-Up Sambutan Tahun Baru',
+  venue_en: 'The Atmosphere, Seri Kembangan',
+  venue_bm: 'The Atmosphere, Seri Kembangan',
   event_date_iso: '2026-12-31T16:00:00+08:00',
   booth_hours: '4:00 PM – 11:00 PM MYT',
   pickup_slots_list: ['4:30 PM – 6:00 PM', '6:00 PM – 8:00 PM', '8:00 PM – 10:00 PM', 'Walk-in / Anytime'],
@@ -21,8 +21,8 @@ const DEFAULT_SETTINGS = {
   revenue_goal_rm: '300',
   show_public_revenue: 'false',
   duitnow_qr_url: '',
-  announcement_en: 'Pre-orders are now open for our 1st New Year Pop-Up Booth on 31 Dec 2026!',
-  announcement_bm: 'Pra-tempahan dibuka untuk Gerai Pop-Up Tahun Baru pertama kami pada 31 Dis 2026!',
+  announcement_en: 'Official Launching of Tiny Foody · 31 Dec 2026 at The Atmosphere, Seri Kembangan — Pre-Orders Open!',
+  announcement_bm: 'Pelancaran Rasmi Perniagaan Tiny Foody · 31 Dis 2026 di The Atmosphere, Seri Kembangan — Pra-Tempahan Dibuka!',
 }
 
 export function App() {
