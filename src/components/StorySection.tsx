@@ -36,13 +36,13 @@ export const StorySection: React.FC<Props> = ({ lang }) => {
                 className="w-full h-full object-cover object-top hover:scale-[1.03] transition-transform duration-500"
               />
             </div>
-            <div className="overflow-hidden rounded-3xl border border-[#1B365D]/10 shadow-md aspect-[3/4] mt-6">
+            <div className="overflow-hidden rounded-3xl border border-[#1B365D]/10 shadow-md aspect-[3/4] mt-6 bg-[#FBE9E7]">
               <img
-                src="/images/founders/family-together.jpg"
-                alt="Aulia and Ammara with Mama and Papa"
+                src="/images/founders/aulia-ammara-together.jpg"
+                alt="Aulia and Ammara smiling together with chocolate ice cream cups"
                 loading="lazy"
                 data-source="client"
-                data-subject="Family behind Tiny Foody"
+                data-subject="Aulia and Ammara co-founders"
                 className="w-full h-full object-cover object-center hover:scale-[1.03] transition-transform duration-500"
               />
             </div>

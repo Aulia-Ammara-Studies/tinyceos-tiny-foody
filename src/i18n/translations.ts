@@ -94,7 +94,7 @@ export const COPY = {
     sendWhatsApp: 'Send Order via WhatsApp',
     backToShop: 'Continue Browsing',
     footerTagline: 'Tiny Foody by Aulia & Ammara · A Tiny CEOs Venture',
-    footerCredits: 'Stand-in bakery product photography via Wikimedia Commons (CC BY / CC0). Founders & mini cookies photos are our own.',
+    footerCredits: 'Tiny Foody · Curated treats drizzled, sprinkled & packed by Aulia (5) & Ammara (3).',
   },
   bm: {
     ventureBadge: 'Projek Tiny CEOs',
@@ -189,7 +189,7 @@ export const COPY = {
     sendWhatsApp: 'Hantar Tempahan ke WhatsApp',
     backToShop: 'Terus Lihat Menu',
     footerTagline: 'Tiny Foody oleh Aulia & Ammara · Projek Tiny CEOs',
-    footerCredits: 'Foto produk bakeri sementara daripada Wikimedia Commons (CC BY / CC0). Foto pengasas & biskut mini adalah milik kami.',
+    footerCredits: 'Tiny Foody · Kudapan pilihan dihias drizzle, sprinkle & dibungkus oleh Aulia (5) & Ammara (3).',
   },
 }
 
