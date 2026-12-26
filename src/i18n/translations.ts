@@ -57,11 +57,11 @@ export const COPY = {
     storyP3:
       'Our goal is simple: teach them early what it feels like to create value, serve people kindly, and earn their very own money.',
     auliaName: 'Aulia, 5',
-    auliaRole: 'Chief Treat Finisher & Cashier',
+    auliaRole: 'CEO (Chief Everything Officer)',
     auliaBio:
       'Leads the chocolate drizzle station, packs kraft treat boats neatly, welcomes customers with a big smile, and practices counting change at the counter.',
     ammaraName: 'Ammara, 3',
-    ammaraRole: 'Chief Sprinkle Artist & Taste Tester',
+    ammaraRole: 'CFO (Chief Food Officer)',
     ammaraBio:
       'In charge of generous rainbow sprinkles, sticking Tiny Foody seals on every box, and making sure every single treat passes the official taste test.',
     moneyJarTitle: 'Where Their Earnings Go',
@@ -152,11 +152,11 @@ export const COPY = {
     storyP3:
       'Matlamat kami mudah: mengajar mereka sejak kecil nikmat berusaha, melayan orang dengan mesra, dan menjana wang sendiri.',
     auliaName: 'Aulia, 5 tahun',
-    auliaRole: 'Ketua Hiasan & Juruwang',
+    auliaRole: 'CEO (Chief Everything Officer)',
     auliaBio:
       'Mengetuai stesen drizzle coklat, menyusun bot biskut kraf dengan kemas, menyambut pelanggan dengan senyuman dan belajar mengira baki di kaunter.',
     ammaraName: 'Ammara, 3 tahun',
-    ammaraRole: 'Artis Sprinkle & Penguji Rasa',
+    ammaraRole: 'CFO (Chief Food Officer)',
     ammaraBio:
       'Bertugas menabur sprinkle pelangi, menampal pelekat Tiny Foody pada setiap kotak dan memastikan semua kudapan lulus ujian rasa rasmi!',
     moneyJarTitle: 'Ke Mana Wang Hasil Jualan Mereka Pergi',
