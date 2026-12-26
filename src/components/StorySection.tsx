@@ -13,40 +13,15 @@ export const StorySection: React.FC<Props> = ({ lang }) => {
   return (
     <section id="story" className="py-14 sm:py-20 bg-[#FFFDF9]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
-        {/* Story Intro + Real Family Journey Photos */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          <div className="lg:col-span-6 space-y-4">
-            <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#D46A84]">{c.storyEyebrow}</p>
-            <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-[#1B365D] leading-tight tracking-tight">
-              {c.storyTitle}
-            </h2>
-            <p className="text-sm sm:text-base text-[#1B365D]/80 leading-relaxed">{c.storyP1}</p>
-            <p className="text-sm sm:text-base text-[#1B365D]/80 leading-relaxed">{c.storyP2}</p>
-            <p className="text-sm sm:text-base font-semibold text-[#1B365D] leading-relaxed">{c.storyP3}</p>
-          </div>
-
-          <div className="lg:col-span-6 grid grid-cols-2 gap-3.5 sm:gap-4">
-            <div className="overflow-hidden rounded-3xl border border-[#1B365D]/10 shadow-md aspect-[3/4]">
-              <img
-                src="/images/founders/aulia-pretend-shop.jpg"
-                alt="Aulia role-playing at a pretend market shop holding handmade felt flowers"
-                loading="lazy"
-                data-source="client"
-                data-subject="Aulia pretend shop"
-                className="w-full h-full object-cover object-top hover:scale-[1.03] transition-transform duration-500"
-              />
-            </div>
-            <div className="overflow-hidden rounded-3xl border border-[#1B365D]/10 shadow-md aspect-[3/4] mt-6 bg-[#FBE9E7]">
-              <img
-                src="/images/founders/aulia-ammara-together.jpg"
-                alt="Aulia and Ammara smiling together with chocolate ice cream cups"
-                loading="lazy"
-                data-source="client"
-                data-subject="Aulia and Ammara co-founders"
-                className="w-full h-full object-cover object-center hover:scale-[1.03] transition-transform duration-500"
-              />
-            </div>
-          </div>
+        {/* Story Intro */}
+        <div className="max-w-3xl space-y-4">
+          <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#D46A84]">{c.storyEyebrow}</p>
+          <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-[#1B365D] leading-tight tracking-tight">
+            {c.storyTitle}
+          </h2>
+          <p className="text-sm sm:text-base text-[#1B365D]/80 leading-relaxed">{c.storyP1}</p>
+          <p className="text-sm sm:text-base text-[#1B365D]/80 leading-relaxed">{c.storyP2}</p>
+          <p className="text-sm sm:text-base font-semibold text-[#1B365D] leading-relaxed">{c.storyP3}</p>
         </div>
 
         {/* Meet the Two Tiny CEOs */}
