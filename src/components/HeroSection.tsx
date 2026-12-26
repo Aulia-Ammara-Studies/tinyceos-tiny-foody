@@ -107,42 +107,17 @@ export const HeroSection: React.FC<Props> = ({ lang, settings, progress }) => {
               </div>
             </div>
 
-            {/* Right Real Photography Composition */}
+            {/* Right Hero Booth Showcase */}
             <div className="lg:col-span-6">
               <div className="relative mx-auto max-w-lg lg:max-w-none">
-                <div className="grid grid-cols-12 gap-3 sm:gap-4 items-end">
-                  {/* Primary Real Photo: Aulia & Ammara Together */}
-                  <div className="col-span-7 overflow-hidden rounded-3xl border-4 border-[#FFFDF9] shadow-xl bg-[#FFFDF9] aspect-[4/5]">
-                    <img
-                      src="/images/founders/aulia-ammara-icecream.jpg"
-                      alt="Aulia and Ammara smiling together with chocolate ice cream cups"
-                      data-source="client"
-                      data-subject="Aulia and Ammara founders"
-                      className="w-full h-full object-cover object-center hover:scale-[1.03] transition-transform duration-500"
-                    />
-                  </div>
-
-                  {/* Secondary Column: Real RM2 Mini Cookies Boat + Mama & Girls */}
-                  <div className="col-span-5 flex flex-col gap-3 sm:gap-4">
-                    <div className="overflow-hidden rounded-3xl border-4 border-[#FFFDF9] shadow-lg bg-[#FFFDF9] aspect-square">
-                      <img
-                        src="/images/products/mini-cookies-boat.jpg"
-                        alt="Drizzled mini cookies with rainbow sprinkles in a gingham kraft boat"
-                        data-source="client"
-                        data-subject="Drizzled mini cookies RM2"
-                        className="w-full h-full object-cover object-bottom hover:scale-[1.03] transition-transform duration-500"
-                      />
-                    </div>
-                    <div className="overflow-hidden rounded-3xl border-4 border-[#FFFDF9] shadow-lg bg-[#FFFDF9] aspect-[4/5]">
-                      <img
-                        src="/images/founders/mama-aulia-ammara.jpg"
-                        alt="Aulia and Ammara with Mama in matching blush and cream bow outfits"
-                        data-source="client"
-                        data-subject="Aulia Ammara and Mama"
-                        className="w-full h-full object-cover object-top hover:scale-[1.03] transition-transform duration-500"
-                      />
-                    </div>
-                  </div>
+                <div className="overflow-hidden rounded-3xl border-4 border-[#FFFDF9] shadow-xl bg-[#FFFDF9] aspect-square">
+                  <img
+                    src="/images/booth-hero.jpg"
+                    alt="Tiny Foody by Aulia & Ammara pop-up booth"
+                    data-source="client"
+                    data-subject="Tiny Foody pop-up booth"
+                    className="w-full h-full object-cover object-center hover:scale-[1.02] transition-transform duration-500"
+                  />
                 </div>
               </div>
             </div>
