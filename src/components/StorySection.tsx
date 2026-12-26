@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { ChevronLeft, ChevronRight, Gift, HeartHandshake, Maximize2, PiggyBank, X } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Gift, HeartHandshake, Maximize2, Pause, PiggyBank, Play, X } from 'lucide-react'
 import type { Lang } from '../types'
 import { t } from '../i18n/translations'
 
@@ -50,7 +50,9 @@ export const StorySection: React.FC<Props> = ({ lang }) => {
   const c = t(lang)
   const [activeIdx, setActiveIdx] = useState(0)
   const [lightboxOpen, setLightboxOpen] = useState(false)
+  const [isPaused, setIsPaused] = useState(false)
   const touchStartX = useRef<number | null>(null)
+  const thumbStripRef = useRef<HTMLDivElement | null>(null)
   const thumbRefs = useRef<Array<HTMLButtonElement | null>>([])
 
   const total = JOURNEY_PHOTOS.length
@@ -64,12 +66,29 @@ export const StorySection: React.FC<Props> = ({ lang }) => {
     setActiveIdx((i) => (i + 1) % total)
   }
 
+  // Auto-advance every 1 second (pauses while fullscreen lightbox is open or manually paused)
   useEffect(() => {
+    if (lightboxOpen || isPaused) return
+    const timer = setInterval(() => {
+      setActiveIdx((i) => (i + 1) % total)
+    }, 1000)
+    return () => clearInterval(timer)
+  }, [lightboxOpen, isPaused, total])
+
+  // Horizontal-only thumbnail strip scroll (never hijacks vertical page scroll) + preload next image
+  useEffect(() => {
+    const strip = thumbStripRef.current
     const el = thumbRefs.current[activeIdx]
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' })
+    if (strip && el) {
+      const targetLeft = el.offsetLeft - strip.clientWidth / 2 + el.clientWidth / 2
+      strip.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' })
     }
-  }, [activeIdx])
+    const nextPhoto = JOURNEY_PHOTOS[(activeIdx + 1) % total]
+    if (nextPhoto) {
+      const img = new Image()
+      img.src = nextPhoto.src
+    }
+  }, [activeIdx, total])
 
   useEffect(() => {
     if (!lightboxOpen) return
@@ -187,9 +206,19 @@ export const StorySection: React.FC<Props> = ({ lang }) => {
                 />
               </button>
 
-              {/* Top-left Slide Counter */}
-              <div className="absolute top-3 left-3 rounded-full bg-[#1B365D]/85 text-[#FCF7F2] px-3 py-1 text-xs font-bold tabular-nums pointer-events-none">
-                {activeIdx + 1} / {total}
+              {/* Top-left Slide Counter + Pause/Play */}
+              <div className="absolute top-3 left-3 flex items-center gap-1.5">
+                <div className="rounded-full bg-[#1B365D]/85 text-[#FCF7F2] px-3 py-1 text-xs font-bold tabular-nums pointer-events-none">
+                  {activeIdx + 1} / {total}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setIsPaused((p) => !p)}
+                  aria-label={isPaused ? 'Resume slideshow' : 'Pause slideshow'}
+                  className="w-7 h-7 rounded-full bg-[#FFFDF9]/90 text-[#1B365D] border border-[#1B365D]/15 shadow-sm flex items-center justify-center hover:bg-[#FFFDF9] cursor-pointer"
+                >
+                  {isPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
+                </button>
               </div>
 
               {/* Top-right Expand Button */}
@@ -223,7 +252,8 @@ export const StorySection: React.FC<Props> = ({ lang }) => {
 
             {/* Clickable Thumbnail Strip Underneath */}
             <div
-              className="flex items-center gap-2 overflow-x-auto pb-1.5 pt-0.5 px-0.5"
+              ref={thumbStripRef}
+              className="relative flex items-center gap-2 overflow-x-auto pb-1.5 pt-0.5 px-0.5"
               role="tablist"
               aria-label="Journey photo thumbnails"
             >
