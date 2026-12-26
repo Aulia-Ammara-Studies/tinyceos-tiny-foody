@@ -148,6 +148,7 @@ const Storefront: React.FC = () => {
 
       <main className="flex-1">
         <HeroSection lang={lang} settings={settings} progress={progress} />
+        <StorySection lang={lang} />
         <MenuSection
           lang={lang}
           products={products}
@@ -155,7 +156,6 @@ const Storefront: React.FC = () => {
           onAdd={handleAdd}
           onUpdateQty={handleUpdateQty}
         />
-        <StorySection lang={lang} />
       </main>
 
       <Footer lang={lang} settings={settings} />

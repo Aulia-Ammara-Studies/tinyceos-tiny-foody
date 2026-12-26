@@ -34,7 +34,7 @@ export const MenuSection: React.FC<Props> = ({ lang, products, cartMap, onAdd, o
   }, [products, selectedCat, query])
 
   return (
-    <section id="menu" className="py-12 sm:py-16 bg-[#FCF7F2]">
+    <section id="menu" className="py-12 sm:py-16 bg-[#FCF7F2] border-t border-[#1B365D]/10">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">

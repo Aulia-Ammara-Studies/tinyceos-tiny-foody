@@ -11,7 +11,7 @@ export const StorySection: React.FC<Props> = ({ lang }) => {
   const c = t(lang)
 
   return (
-    <section id="story" className="py-14 sm:py-20 bg-[#FFFDF9] border-t border-[#1B365D]/10">
+    <section id="story" className="py-14 sm:py-20 bg-[#FFFDF9]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
         {/* Story Intro + Real Family Journey Photos */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">

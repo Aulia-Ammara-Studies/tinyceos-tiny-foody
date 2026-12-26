@@ -32,11 +32,11 @@ export const Navbar: React.FC<Props> = ({ lang, onToggleLang, cartCount, onOpenC
         </a>
 
         <nav className="hidden md:flex items-center gap-7 text-sm font-semibold text-[#1B365D]/85">
-          <a href="#menu" className="hover:text-[#D46A84] transition-colors">
-            {c.navMenu}
-          </a>
           <a href="#story" className="hover:text-[#D46A84] transition-colors">
             {c.navStory}
+          </a>
+          <a href="#menu" className="hover:text-[#D46A84] transition-colors">
+            {c.navMenu}
           </a>
           <a href="#popup-info" className="hover:text-[#D46A84] transition-colors">
             {c.navPopup}
