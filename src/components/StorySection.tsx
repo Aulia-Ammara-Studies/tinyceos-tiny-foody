@@ -1,5 +1,5 @@
-import React from 'react'
-import { PiggyBank, HeartHandshake, Gift } from 'lucide-react'
+import React, { useEffect, useRef, useState } from 'react'
+import { ChevronLeft, ChevronRight, Gift, HeartHandshake, Maximize2, PiggyBank, X } from 'lucide-react'
 import type { Lang } from '../types'
 import { t } from '../i18n/translations'
 
@@ -7,21 +7,185 @@ interface Props {
   lang: Lang
 }
 
+const JOURNEY_PHOTOS = [
+  { src: '/images/journey/journey-01.jpg', alt: 'Ammara and Aulia wearing custom pink chef hats and aprons mixing a bowl together' },
+  { src: '/images/journey/journey-02.jpg', alt: 'Aulia and Ammara decorating pink-striped cupcake cups with rainbow sprinkles' },
+  { src: '/images/journey/journey-03.jpg', alt: 'Aulia and Ammara placing chocolate chips into a chocolate bar mold together' },
+  { src: '/images/journey/journey-04.jpg', alt: 'Ammara and Aulia in custom embroidered pink chef hats preparing batter together' },
+  { src: '/images/journey/journey-05.jpg', alt: 'Aulia in a pink polka-dot apron and chef hat playing cashier at her pretend shop' },
+  { src: '/images/journey/journey-06.jpg', alt: 'Aulia wearing an oven mitt and chef hat cooking at her play kitchen' },
+  { src: '/images/journey/journey-07.jpg', alt: 'Aulia and Ammara in tiaras enjoying the mini pizzas they made' },
+  { src: '/images/journey/journey-08.jpg', alt: 'Ammara rolling chocolate cookie dough with a wooden rolling pin' },
+  { src: '/images/journey/journey-09.jpg', alt: 'Ammara cutting chocolate cookie dough with a pink cookie cutter' },
+  { src: '/images/journey/journey-10.jpg', alt: 'Aulia and Ammara in bakery vests and hairnets at a kids baking workshop' },
+  { src: '/images/journey/journey-11.jpg', alt: 'Aulia carefully cracking an egg into a mixing bowl' },
+  { src: '/images/journey/journey-12.jpg', alt: 'Scooping chocolate chip cookie dough onto parchment paper' },
+  { src: '/images/journey/journey-13.jpg', alt: 'Glazing and frosting practice with sweet cream glaze' },
+  { src: '/images/journey/journey-14.jpg', alt: 'Carefully making popcorn in a pot at the kitchen counter' },
+  { src: '/images/journey/journey-15.jpg', alt: 'Standing on a step stool pouring oil into a stainless pan' },
+  { src: '/images/journey/journey-16.jpg', alt: 'Mixing batter with a spatula in a red bowl' },
+  { src: '/images/journey/journey-17.jpg', alt: 'Experimenting with ingredients and flavor bottles during play cooking' },
+]
+
 export const StorySection: React.FC<Props> = ({ lang }) => {
   const c = t(lang)
+  const [activeIdx, setActiveIdx] = useState(0)
+  const [lightboxOpen, setLightboxOpen] = useState(false)
+  const touchStartX = useRef<number | null>(null)
+  const thumbRefs = useRef<Array<HTMLButtonElement | null>>([])
+
+  const total = JOURNEY_PHOTOS.length
+  const current = JOURNEY_PHOTOS[activeIdx]
+
+  function goPrev() {
+    setActiveIdx((i) => (i - 1 + total) % total)
+  }
+
+  function goNext() {
+    setActiveIdx((i) => (i + 1) % total)
+  }
+
+  useEffect(() => {
+    const el = thumbRefs.current[activeIdx]
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' })
+    }
+  }, [activeIdx])
+
+  useEffect(() => {
+    if (!lightboxOpen) return
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === 'Escape') setLightboxOpen(false)
+      if (e.key === 'ArrowLeft') setActiveIdx((i) => (i - 1 + total) % total)
+      if (e.key === 'ArrowRight') setActiveIdx((i) => (i + 1) % total)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [lightboxOpen, total])
+
+  function handleTouchStart(e: React.TouchEvent) {
+    touchStartX.current = e.touches[0]?.clientX ?? null
+  }
+
+  function handleTouchEnd(e: React.TouchEvent) {
+    if (touchStartX.current === null) return
+    const endX = e.changedTouches[0]?.clientX ?? touchStartX.current
+    const diff = touchStartX.current - endX
+    if (Math.abs(diff) > 40) {
+      if (diff > 0) goNext()
+      else goPrev()
+    }
+    touchStartX.current = null
+  }
 
   return (
     <section id="story" className="py-14 sm:py-20 bg-[#FFFDF9]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
-        {/* Story Intro */}
-        <div className="max-w-3xl space-y-4">
-          <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#D46A84]">{c.storyEyebrow}</p>
-          <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-[#1B365D] leading-tight tracking-tight">
-            {c.storyTitle}
-          </h2>
-          <p className="text-sm sm:text-base text-[#1B365D]/80 leading-relaxed">{c.storyP1}</p>
-          <p className="text-sm sm:text-base text-[#1B365D]/80 leading-relaxed">{c.storyP2}</p>
-          <p className="text-sm sm:text-base font-semibold text-[#1B365D] leading-relaxed">{c.storyP3}</p>
+        {/* Story Intro + Interactive 17-Photo Journey Carousel */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <div className="lg:col-span-6 space-y-4">
+            <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#D46A84]">{c.storyEyebrow}</p>
+            <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-[#1B365D] leading-tight tracking-tight">
+              {c.storyTitle}
+            </h2>
+            <p className="text-sm sm:text-base text-[#1B365D]/80 leading-relaxed">{c.storyP1}</p>
+            <p className="text-sm sm:text-base text-[#1B365D]/80 leading-relaxed">{c.storyP2}</p>
+            <p className="text-sm sm:text-base font-semibold text-[#1B365D] leading-relaxed">{c.storyP3}</p>
+          </div>
+
+          <div className="lg:col-span-6 space-y-3">
+            {/* Main Carousel Frame */}
+            <div
+              className="relative h-[340px] sm:h-[420px] rounded-3xl bg-[#FBE9E7]/70 border border-[#1B365D]/12 shadow-md overflow-hidden select-none"
+              onTouchStart={handleTouchStart}
+              onTouchEnd={handleTouchEnd}
+            >
+              <button
+                type="button"
+                onClick={() => setLightboxOpen(true)}
+                className="w-full h-full flex items-center justify-center cursor-zoom-in focus:outline-none"
+                aria-label="View full size photo"
+              >
+                <img
+                  key={current.src}
+                  src={current.src}
+                  alt={current.alt}
+                  data-source="client"
+                  data-subject="Aulia and Ammara entrepreneurship journey"
+                  className="w-full h-full object-contain transition-opacity duration-300"
+                />
+              </button>
+
+              {/* Top-left Slide Counter */}
+              <div className="absolute top-3 left-3 rounded-full bg-[#1B365D]/85 text-[#FCF7F2] px-3 py-1 text-xs font-bold tabular-nums pointer-events-none">
+                {activeIdx + 1} / {total}
+              </div>
+
+              {/* Top-right Expand Button */}
+              <button
+                type="button"
+                onClick={() => setLightboxOpen(true)}
+                aria-label="Open fullscreen viewer"
+                className="absolute top-3 right-3 w-9 h-9 rounded-full bg-[#FFFDF9]/90 text-[#1B365D] border border-[#1B365D]/15 shadow-sm flex items-center justify-center hover:bg-[#FFFDF9] cursor-pointer"
+              >
+                <Maximize2 className="w-4 h-4" />
+              </button>
+
+              {/* Prev / Next Arrows */}
+              <button
+                type="button"
+                onClick={goPrev}
+                aria-label="Previous photo"
+                className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#FFFDF9]/90 text-[#1B365D] border border-[#1B365D]/15 shadow-md flex items-center justify-center hover:bg-[#1B365D] hover:text-[#FCF7F2] transition-colors cursor-pointer"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+              <button
+                type="button"
+                onClick={goNext}
+                aria-label="Next photo"
+                className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#FFFDF9]/90 text-[#1B365D] border border-[#1B365D]/15 shadow-md flex items-center justify-center hover:bg-[#1B365D] hover:text-[#FCF7F2] transition-colors cursor-pointer"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Clickable Thumbnail Strip Underneath */}
+            <div
+              className="flex items-center gap-2 overflow-x-auto pb-1.5 pt-0.5 px-0.5"
+              role="tablist"
+              aria-label="Journey photo thumbnails"
+            >
+              {JOURNEY_PHOTOS.map((photo, idx) => {
+                const active = idx === activeIdx
+                return (
+                  <button
+                    key={photo.src}
+                    ref={(el) => {
+                      thumbRefs.current[idx] = el
+                    }}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    aria-label={`View photo ${idx + 1} of ${total}`}
+                    onClick={() => setActiveIdx(idx)}
+                    className={`w-14 h-14 sm:w-16 sm:h-16 shrink-0 rounded-xl overflow-hidden border-2 transition-all cursor-pointer bg-[#FBE9E7] ${
+                      active
+                        ? 'border-[#1B365D] ring-2 ring-[#1B365D]/25 opacity-100 scale-[1.03]'
+                        : 'border-transparent opacity-65 hover:opacity-100 hover:border-[#D46A84]/50'
+                    }`}
+                  >
+                    <img
+                      src={photo.src}
+                      alt={photo.alt}
+                      loading="lazy"
+                      className="w-full h-full object-cover object-center"
+                    />
+                  </button>
+                )
+              })}
+            </div>
+          </div>
         </div>
 
         {/* Meet the Two Tiny CEOs */}
@@ -101,6 +265,60 @@ export const StorySection: React.FC<Props> = ({ lang }) => {
           </div>
         </div>
       </div>
+
+      {/* Full-View Lightbox Modal */}
+      {lightboxOpen && (
+        <div
+          className="fixed inset-0 z-50 bg-[#1B365D]/90 backdrop-blur-sm flex items-center justify-center p-4"
+          onClick={() => setLightboxOpen(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Full size journey photo"
+        >
+          <div
+            className="relative max-w-4xl w-full flex flex-col items-center gap-3"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="w-full flex items-center justify-between text-[#FCF7F2] px-1">
+              <span className="text-xs sm:text-sm font-bold tabular-nums">
+                {activeIdx + 1} / {total}
+              </span>
+              <button
+                type="button"
+                onClick={() => setLightboxOpen(false)}
+                aria-label="Close fullscreen photo"
+                className="w-9 h-9 rounded-full bg-[#FCF7F2]/15 hover:bg-[#FCF7F2]/25 text-[#FCF7F2] flex items-center justify-center cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="relative w-full flex items-center justify-center">
+              <img
+                src={current.src}
+                alt={current.alt}
+                className="max-h-[78vh] max-w-full rounded-2xl object-contain shadow-2xl bg-[#FCF7F2]/5"
+              />
+              <button
+                type="button"
+                onClick={goPrev}
+                aria-label="Previous photo"
+                className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#FFFDF9]/90 text-[#1B365D] shadow-lg flex items-center justify-center hover:bg-[#FFFDF9] cursor-pointer"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+              <button
+                type="button"
+                onClick={goNext}
+                aria-label="Next photo"
+                className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#FFFDF9]/90 text-[#1B365D] shadow-lg flex items-center justify-center hover:bg-[#FFFDF9] cursor-pointer"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   )
 }
