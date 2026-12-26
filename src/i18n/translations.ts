@@ -51,11 +51,11 @@ export const COPY = {
     storyEyebrow: 'From Pretend Shop to Real Tiny CEOs',
     storyTitle: 'Two Sisters Turning Playtime Into Their First Real Business',
     storyP1:
-      'At home, Aulia (5) and Ammara (3) spend hours running pretend cafes, serving toy cupcakes, building little shops, and playing cashier. This New Year’s Eve, we decided to turn their favorite role-play into the real thing.',
+      'At home, Aulia (5) and Ammara (3) truly love cooking and selling things — spending hours mixing in their little aprons, running pretend cafes, and proudly serving everyone around them. Lately, they have started wanting to do things on their own and be independent.',
     storyP2:
-      'Instead of spending all day stuck in the kitchen, we curate delicious bakery treats and let the girls lead the fun parts they can truly own: drizzling chocolate and strawberry glaze, sprinkling rainbow confetti, stamping stickers onto every kraft box, and greeting real customers at their first pop-up booth.',
+      'This New Year’s Eve, we decided to turn that excitement into their very first real business. We curate tasty bakery treats and let the girls take charge of what they love most: drizzling chocolate and strawberry glaze, sprinkling rainbow confetti, stamping stickers onto every kraft box, and greeting real customers at their own pop-up booth.',
     storyP3:
-      'Our goal is simple: teach them early what it feels like to create value, serve people kindly, and earn their very own money.',
+      'Our goal is to nurture that spark early and prepare them for a bright future — building real confidence, independence, kindness in serving people, and the pride of earning their very own money.',
     auliaName: 'Aulia, 5',
     auliaRole: 'CEO (Chief Everything Officer)',
     auliaBio:
@@ -156,11 +156,11 @@ export const COPY = {
     storyEyebrow: 'Dari Main Kedai ke Tiny CEOs Sebenar',
     storyTitle: 'Dua Beradik Menjadikan Permainan Kepada Perniagaan Sebenar',
     storyP1:
-      'Di rumah, Aulia (5) dan Ammara (3) sangat gemar bermain masak-masak, membuka kedai olok-olok dan melayan pelanggan. Sempena sambutan Tahun Baru ini, kami membawa imaginasi mereka ke gerai pop-up sebenar!',
+      'Di rumah, Aulia (5) dan Ammara (3) sangat sukakan aktiviti memasak dan menjual — mereka sering memakai apron kecil, membuka kedai olok-olok dan melayan semua orang dengan penuh teruja. Kini, mereka mula mahu melakukan perkara sendiri dan belajar berdikari.',
     storyP2:
-      'Kami memilih kudapan bakeri yang sedap dan memberi peluang kepada mereka menerajui bahagian yang paling mereka sukai: menghias drizzle coklat dan strawberi, menabur sprinkle warna-warni, menampal pelekat pada setiap kotak, dan melayan pelanggan.',
+      'Sempena malam Tahun Baru ini, kami membawa minat mereka ke perniagaan sebenar pertama mereka. Kami memilih kudapan bakeri yang sedap dan memberi peluang kepada mereka menerajui bahagian yang paling mereka gemari: menghias drizzle coklat dan strawberi, menabur sprinkle pelangi, menampal pelekat pada setiap kotak kraf, dan melayan pelanggan sebenar.',
     storyP3:
-      'Matlamat kami mudah: mengajar mereka sejak kecil nikmat berusaha, melayan orang dengan mesra, dan menjana wang sendiri.',
+      'Matlamat kami adalah untuk memupuk semangat ini sejak kecil demi menyediakan mereka untuk masa depan yang cerah — membina keyakinan diri, sikap berdikari, adab melayan pelanggan, serta kebanggaan menjana wang sendiri.',
     auliaName: 'Aulia, 5 tahun',
     auliaRole: 'CEO (Chief Everything Officer)',
     auliaBio:
