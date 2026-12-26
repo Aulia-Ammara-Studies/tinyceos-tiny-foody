@@ -10,7 +10,8 @@ interface Props {
 
 export const EventBookingCta: React.FC<Props> = ({ lang, settings }) => {
   const c = t(lang)
-  const cleanPhone = (settings.whatsapp_number || '').replace(/[^\d]/g, '')
+  const rawPhone = (settings.whatsapp_number || '60106190000').replace(/[^\d]/g, '')
+  const cleanPhone = rawPhone.startsWith('0') ? `6${rawPhone}` : rawPhone
   const encodedText = encodeURIComponent(c.ctaEventsWaPrefill)
   const waHref = cleanPhone ? `https://wa.me/${cleanPhone}?text=${encodedText}` : `https://wa.me/?text=${encodedText}`
 

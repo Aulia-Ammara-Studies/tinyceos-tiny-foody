@@ -50,6 +50,7 @@ export const COPY = {
     addToCart: 'Add',
     storyEyebrow: 'From Pretend Shop to Real Tiny CEOs',
     storyTitle: 'Two Sisters Turning Playtime Into Their First Real Business',
+    storySubheading: 'How It All Began',
     storyP1:
       'At home, Aulia (5) and Ammara (3) truly love cooking and selling things — spending hours mixing in their little aprons, running pretend cafes, and proudly serving everyone around them. Lately, they have started wanting to do things on their own and be independent.',
     storyP2:
@@ -155,6 +156,7 @@ export const COPY = {
     addToCart: 'Tambah',
     storyEyebrow: 'Dari Main Kedai ke Tiny CEOs Sebenar',
     storyTitle: 'Dua Beradik Menjadikan Permainan Kepada Perniagaan Sebenar',
+    storySubheading: 'Bagaimana Segalanya Bermula',
     storyP1:
       'Di rumah, Aulia (5) dan Ammara (3) sangat sukakan aktiviti memasak dan menjual — mereka sering memakai apron kecil, membuka kedai olok-olok dan melayan semua orang dengan penuh teruja. Kini, mereka mula mahu melakukan perkara sendiri dan belajar berdikari.',
     storyP2:

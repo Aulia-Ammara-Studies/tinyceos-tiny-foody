@@ -71,7 +71,7 @@ INSERT OR IGNORE INTO booth_settings (key, value, updated_at) VALUES
   ('event_date_iso', '2026-12-31T16:00:00+08:00', '2026-12-26T12:00:00Z'),
   ('booth_hours', '4:00 PM – 11:00 PM MYT', '2026-12-26T12:00:00Z'),
   ('pickup_slots', '["4:30 PM – 6:00 PM","6:00 PM – 8:00 PM","8:00 PM – 10:00 PM","Walk-in / Anytime"]', '2026-12-26T12:00:00Z'),
-  ('whatsapp_number', '', '2026-12-26T12:00:00Z'),
+  ('whatsapp_number', '60106190000', '2026-12-26T12:00:00Z'),
   ('treats_goal', '100', '2026-12-26T12:00:00Z'),
   ('revenue_goal_rm', '300', '2026-12-26T12:00:00Z'),
   ('show_public_revenue', 'false', '2026-12-26T12:00:00Z'),

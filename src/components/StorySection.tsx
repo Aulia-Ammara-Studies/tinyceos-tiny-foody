@@ -156,6 +156,9 @@ export const StorySection: React.FC<Props> = ({ lang }) => {
         {/* Story Copy + Interactive 36-Photo Journey Carousel */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           <div className="lg:col-span-6 space-y-4">
+            <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-[#1B365D] tracking-tight">
+              {c.storySubheading}
+            </h3>
             <p className="text-sm sm:text-base text-[#1B365D]/80 leading-relaxed">{c.storyP1}</p>
             <p className="text-sm sm:text-base text-[#1B365D]/80 leading-relaxed">{c.storyP2}</p>
             <p className="text-sm sm:text-base font-semibold text-[#1B365D] leading-relaxed">{c.storyP3}</p>

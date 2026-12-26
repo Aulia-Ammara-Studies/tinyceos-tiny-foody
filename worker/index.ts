@@ -109,7 +109,8 @@ function buildWhatsAppUrl(
   if (giftNote) {
     lines.push(`Gift Note: "${giftNote}"`)
   }
-  const cleanPhone = (whatsappNumber || '').replace(/[^\d]/g, '')
+  const rawPhone = (whatsappNumber || '60106190000').replace(/[^\d]/g, '')
+  const cleanPhone = rawPhone.startsWith('0') ? `6${rawPhone}` : rawPhone
   const text = encodeURIComponent(lines.join('\n'))
   return cleanPhone ? `https://wa.me/${cleanPhone}?text=${text}` : `https://wa.me/?text=${text}`
 }

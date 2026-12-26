@@ -17,7 +17,7 @@ const DEFAULT_SETTINGS = {
   event_date_iso: '2026-12-31T16:00:00+08:00',
   booth_hours: '4:00 PM – 11:00 PM MYT',
   pickup_slots_list: ['4:30 PM – 6:00 PM', '6:00 PM – 8:00 PM', '8:00 PM – 10:00 PM', 'Walk-in / Anytime'],
-  whatsapp_number: '',
+  whatsapp_number: '60106190000',
   treats_goal: '100',
   revenue_goal_rm: '300',
   show_public_revenue: 'false',
