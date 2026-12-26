@@ -43,6 +43,7 @@ const JOURNEY_PHOTOS = [
   { src: '/images/journey/journey-33.jpg', alt: 'Toddler Aulia playing with her toy stove and tea set' },
   { src: '/images/journey/journey-34.jpg', alt: 'Rolling dough with a miniature wooden rolling pin' },
   { src: '/images/journey/journey-35.jpg', alt: 'Aulia and Ammara running the pretend Burger Shop counter' },
+  { src: '/images/journey/journey-36.jpg', alt: 'Aulia amazed while experimenting with bright pink glaze mixture' },
 ]
 
 export const StorySection: React.FC<Props> = ({ lang }) => {
