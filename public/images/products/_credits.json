@@ -1,0 +1,38 @@
+{
+  "cookie-chocochip.jpg": {
+    "source": "file:6cookies.jpg",
+    "kb": 154
+  },
+  "cookie-doublechoco.jpg": {
+    "source": "cached-commons",
+    "kb": 320
+  },
+  "donut-glazed.jpg": {
+    "source": "file:chocolate-glazed doughnut (1236451).jpg",
+    "kb": 182
+  },
+  "donut-choco.jpg": {
+    "source": "file:chocolate-covered doughnut with red sprinkles.jpg",
+    "kb": 242
+  },
+  "cake-redvelvet-slice.jpg": {
+    "source": "file:homemade red velvet cake.jpg",
+    "kb": 193
+  },
+  "cheese-tart.jpg": {
+    "source": "file:a cup of ovaltine a piece of egg tart and coconut tart.jpg",
+    "kb": 195
+  },
+  "brookie-bar.jpg": {
+    "source": "cached-commons",
+    "kb": 381
+  },
+  "drink-iced-choco.jpg": {
+    "source": "cached-commons",
+    "kb": 138
+  },
+  "gift-note-card.jpg": {
+    "source": "file:box, sewing (and contents) (am 2017.43.10).jpg",
+    "kb": 166
+  }
+}

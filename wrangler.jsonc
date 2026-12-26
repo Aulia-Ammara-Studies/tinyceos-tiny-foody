@@ -1,0 +1,37 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tiny-foody-tinyceos",
+  "account_id": "f0130c1b59355bb9831eef3a563d9952",
+  "main": "./worker/index.ts",
+  "compatibility_date": "2026-12-26",
+  "assets": {
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "routes": [
+    {
+      "pattern": "tinyceos.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.tinyceos.com",
+      "custom_domain": true
+    }
+  ],
+  "vars": {
+    "BOOTH_DEFAULT_PIN": "2026"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "tiny-foody-db",
+      "database_id": "98067c7e-13c0-4eff-8787-3c788c8ee5ce"
+    }
+  ]
+}

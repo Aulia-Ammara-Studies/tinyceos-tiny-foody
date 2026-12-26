@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-script: "Caveat", cursive;
+
+  --color-cream: #FCF7F2;
+  --color-paper: #FFFDF9;
+  --color-blush: #F4C9C5;
+  --color-blush-soft: #FBE9E7;
+  --color-navy: #1B365D;
+  --color-navy-deep: #132847;
+  --color-gold: #D9B15F;
+  --color-rose: #D46A84;
+  --color-sage: #4D7258;
+  --color-cocoa: #4A352E;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-cream);
+    color: var(--color-navy);
+  }
+}
+
+.patisserie-stripes {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #F8DAD6 0px,
+    #F8DAD6 28px,
+    #FCF7F2 28px,
+    #FCF7F2 56px
+  );
+}
+
+.awning-bar {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #1B365D 0px,
+    #1B365D 22px,
+    #FCF7F2 22px,
+    #FCF7F2 44px
+  );
+}
+
+.gingham-accent {
+  background-color: #FFFDF9;
+  background-image:
+    linear-gradient(90deg, rgba(244, 201, 197, 0.28) 50%, transparent 50%),
+    linear-gradient(rgba(244, 201, 197, 0.28) 50%, transparent 50%);
+  background-size: 20px 20px;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
