@@ -93,6 +93,16 @@ export const COPY = {
     duitnowNotUploaded: 'DuitNow QR will be shown at the booth — tap WhatsApp below to confirm your order with us.',
     sendWhatsApp: 'Send Order via WhatsApp',
     backToShop: 'Continue Browsing',
+    ctaEventsEyebrow: 'Events & Bulk Orders',
+    ctaEventsTitle: 'Planning a Birthday Party, School Event, or Bulk Treat Order?',
+    ctaEventsSub:
+      'Book Tiny Foody for party packs, family gatherings, or custom drizzled treat boxes packed with love by Aulia & Ammara.',
+    ctaEventsBtn: 'WhatsApp Us for Events & Bulk Orders',
+    ctaEventsPill1: 'Birthday Party Packs',
+    ctaEventsPill2: 'School & Family Events',
+    ctaEventsPill3: 'Bulk Custom Orders',
+    ctaEventsWaPrefill:
+      'Hi Tiny Foody! I would like to inquire about booking for an event / bulk treat order.',
     footerTagline: 'Tiny Foody by Aulia & Ammara · A Tiny CEOs Venture',
     footerCredits: 'Tiny Foody · Curated treats drizzled, sprinkled & packed by Aulia (5) & Ammara (3).',
   },
@@ -188,6 +198,16 @@ export const COPY = {
     duitnowNotUploaded: 'DuitNow QR akan disediakan di gerai — tekan butang WhatsApp di bawah untuk sahkan tempahan anda.',
     sendWhatsApp: 'Hantar Tempahan ke WhatsApp',
     backToShop: 'Terus Lihat Menu',
+    ctaEventsEyebrow: 'Tempahan Majlis & Pembelian Pukal',
+    ctaEventsTitle: 'Merancang Majlis Hari Jadi, Acara Sekolah atau Tempahan Pukal?',
+    ctaEventsSub:
+      'Tempah Tiny Foody untuk pek parti, majlis keluarga atau kotak kudapan berdrizzle khas yang dibungkus penuh kasih oleh Aulia & Ammara.',
+    ctaEventsBtn: 'WhatsApp Kami untuk Majlis & Tempahan Pukal',
+    ctaEventsPill1: 'Pek Parti Hari Jadi',
+    ctaEventsPill2: 'Acara Sekolah & Keluarga',
+    ctaEventsPill3: 'Tempahan Pukal Khas',
+    ctaEventsWaPrefill:
+      'Hi Tiny Foody! Saya ingin bertanya tentang tempahan untuk majlis / pembelian pukal.',
     footerTagline: 'Tiny Foody oleh Aulia & Ammara · Projek Tiny CEOs',
     footerCredits: 'Tiny Foody · Kudapan pilihan dihias drizzle, sprinkle & dibungkus oleh Aulia (5) & Ammara (3).',
   },

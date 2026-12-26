@@ -7,6 +7,7 @@ import { HeroSection } from './components/HeroSection'
 import { MenuSection } from './components/MenuSection'
 import { StorySection } from './components/StorySection'
 import { CartDrawer } from './components/CartDrawer'
+import { EventBookingCta } from './components/EventBookingCta'
 import { Footer } from './components/Footer'
 import { BoothDashboard } from './pages/BoothDashboard'
 
@@ -156,6 +157,7 @@ const Storefront: React.FC = () => {
           onAdd={handleAdd}
           onUpdateQty={handleUpdateQty}
         />
+        <EventBookingCta lang={lang} settings={settings} />
       </main>
 
       <Footer lang={lang} settings={settings} />
