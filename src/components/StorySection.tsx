@@ -213,8 +213,8 @@ export const StorySection: React.FC<Props> = ({ lang }) => {
           <div className="rounded-3xl bg-[#FCF7F2] border border-[#1B365D]/12 p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
             <div className="sm:col-span-5 overflow-hidden rounded-2xl aspect-[4/5] bg-[#FBE9E7]">
               <img
-                src="/images/founders/aulia-portrait.jpg"
-                alt="Aulia, age 5, Co-Founder of Tiny Foody"
+                src="/images/founders/aulia-pretend-shop.jpg"
+                alt="Aulia, age 5, CEO of Tiny Foody"
                 loading="lazy"
                 data-source="client"
                 data-subject="Aulia portrait"
